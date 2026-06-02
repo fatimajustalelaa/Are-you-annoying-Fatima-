@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مزعل فاطمههه !!؟</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    text-align:center;
+    overflow:hidden;
+background: url("https://i.pinimg.com/736x/88/ae/73/88ae7337fe1891ade67bbdcfe8e32e1a.jpg") center/cover no-repeat;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    flex-direction:column;
+}
+h1{
+    color:#ff3d8f;
+    margin-top:40px;
+}
+
+button{
+    margin:10px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.2s;
+ font-size:16px;
+    padding:10px 18px;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#msg{
+    font-size:20px;
+    margin-top:20px;
+    color:#d6006e;
+}
+
+#gameArea{
+    width:100%;
+    height:300px;
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+    border:2px dashed #ff4fa3;
+    background: rgba(255,255,255,0.6);
+    margin-top:15px;
+}
+#fatima{
+    width: 50px;
+    position: absolute;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.gift{
+width:120px;
+height:120px;
+margin:10px;
+cursor:pointer;
+border-radius:15px;
+transition:0.2s;
+}
+
+.gift:active{
+    transform: scale(1.1);
+}
+
+.gift:hover{
+transform:scale(1.1);
+}
+
+#page1{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.card{
+    background: rgba(255,255,255,0.85);
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    max-width:90%;
+    width:350px;
+    margin:auto;
+}
+
+img{
+    max-width:100%;
+}
+
+#game2{
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: url("https://i.pinimg.com/736x/c5/88/bb/c588bb0497094ba01b05770dc2926006.jpg") center/cover no-repeat;
+    overflow: hidden;
+    display: block;
+}
+
+#fatima2{
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    transform: translate(-50%, -50%);
+    width: clamp(120px, 25vw, 180px);
+}
+
+#gifts{
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    width: 95%;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.gift{
+    width: 60px;
+    height: auto;
+    flex-shrink: 0;
+    display: block;
+}
+
+#fatima2{
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%{ transform: translate(-50%, -50%) translateY(0px); }
+    50%{ transform: translate(-50%, -50%) translateY(-10px); }
+    100%{ transform: translate(-50%, -50%) translateY(0px); }
+}
+
+button, .gift{
+    touch-action: manipulation;
+}
+
+#game2.card{
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+}
+
+#biza{
+    width: 120px;
+    height: auto;
+}
+
+#confetti{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti-piece{
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall{
+    from{
+        transform: translateY(-100px) rotate(0deg);
+    }
+    to{
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= البداية ================= -->
+<div id="start" class="card">
+<h2>انت المزعل فاطمة؟!!!</h2>
+
+<img id="biza" src="biza.png">
+
+<button onclick="playButtonSound();goGame1()">اي</button>
+<button onclick="playButtonSound();no()">لا</button>
+<div id="msg"></div>
+
+</div>
+
+<audio id="sound" src="ss.mp3"></audio>
+
+<<audio id="buttonSound" src="click.mp3"></audio>
+
+<audio id="fatimaSound" src="fatima.mp3"></audio>
+<!-- ================= لعبة الهروب ================= -->
+<div id="game1" class="card" style="display:none">
+
+<h3>روحلها راضيها يلا !</h3>
+
+<div id="gameArea">
+<img id="fatima" src="especte.png">
+</div>
+
+</div>
+
+
+
+<!-- ================= تعبت؟ ================= -->
+<div id="question1" class="card" style="display:none">
+
+<h2>تعبت؟🙂‍↕️ </h2>
+
+<button onclick="playButtonSound();goAway()">اي</button>
+<button onclick="playButtonSound();goQuestion2()">لا</button>
+
+</div>
+
+<!-- ================= متأكد؟ ================= -->
+<div id="question2" class="card" style="display:none">
+
+<h2>متأكد؟!!!</h2>
+
+<button onclick="playButtonSound();goGame2()">اي</button>
+<button onclick="playButtonSound();goAway()">لا</button>
+
+</div>
+
+<!-- ================= لعبة الهدايا ================= -->
+<div id="game2" class="card" style="display:none">
+
+<h3>راضيها بهديه لعد </h3>
+
+<img id="fatima2" src="normal.png" width="150">
+
+<div id="gifts">
+    <img src="tea.png" class="gift" onclick="choose(this,0)">
+    <img src="flower.png" class="gift" onclick="choose(this,1)">
+    <img src="kiss.png" class="gift" onclick="choose(this,2)">
+    <img src="moto.png" class="gift" onclick="choose(this,3)">
+    <img src="shock.png" class="gift" onclick="choose(this,4)">
+    <img src="money.png" class="gift" onclick="choose(this,5)">
+    <img src="kuba.png" class="gift" onclick="choose(this,6)">
+</div>
+
+</div>
+
+<!-- ================= الفوز ================= -->
+<div id="win" class="card" style="display:none">
+<div id="confetti"></div>
+<h2>يسسسووو عفيه راضيتها ارسل الرمز هسه الها و هو </h2>
+<p> 879904 </p>
+<img src="hug.png" width="200">
+</div>
+<audio id="winSound" src="cc.mp3"></audio>
+<!-- ================= الخسارة ================= -->
+<div id="lose" class="card" style="display:none">
+<h2>هيج ما تعرفني ؟؟</h2>
+<img src="sad.png" width="200">
+</div>
+
+<script>
+
+let clicks = 0;
+let wrong = 0;
+let correctGift = 2;
+
+/* ============ التنقل ============ */
+
+
+function show(id){
+
+document.getElementById("start").style.display="none";
+document.getElementById("game1").style.display="none";
+document.getElementById("question1").style.display="none";
+document.getElementById("question2").style.display="none";
+document.getElementById("game2").style.display="none";
+document.getElementById("win").style.display="none";
+document.getElementById("lose").style.display="none";
+
+document.getElementById(id).style.display="block";
+
+}
+/* ============ بداية اللعبة ============ */
+function goGame1(){
+show("game1");
+
+let fatima = document.getElementById("fatima");
+
+fatima.onclick = function(){
+playFatimaSound();
+    clicks++;
+
+    move();
+
+   if(clicks >= 10){
+    show("question1");
+}
+};
+}
+
+/* ============ تحريك فاطمة ============ */
+function move(){
+
+let area = document.getElementById("gameArea");
+let el = document.getElementById("fatima");
+
+let x = Math.random() * (area.clientWidth - 130);
+let y = Math.random() * (area.clientHeight - 130);
+
+el.style.left = x + "px";
+el.style.top = y + "px";
+}
+
+/* ============ المرحلة الثانية ============ */
+let selectedGift = null;
+let selectedEl = null;
+
+function goGame2(){
+show("game2");
+}
+
+/* ============ اختيار هدية ============ */
+function choose(el, id){
+playButtonSound();
+
+    selectedGift = id;
+    selectedEl = el;
+
+    // تمييز الهدية المختارة
+    document.querySelectorAll(".gift").forEach(g=>{
+        g.style.outline = "none";
+    });
+
+    el.style.outline = "3px solid pink";
+}
+document.getElementById("fatima2").onclick = function(){
+
+    if(selectedGift === null){
+        return; // ما مختار شي
+    }
+
+    let img = document.getElementById("fatima2");
+
+    if(selectedGift === correctGift){
+
+        selectedEl.style.visibility = "hidden";
+        show("win");
+
+document.getElementById("winSound").play();
+
+setTimeout(()=>{
+    launchConfetti();
+},100);
+
+    } else {
+
+        wrong++;
+
+        selectedEl.style.visibility = "hidden";
+
+        if(wrong === 1){
+           img.src = "angry.png";
+        }
+        else if(wrong === 2){
+            img.src = "anrgy2.png";
+        }
+        else{
+            show("lose");
+        }
+    }
+
+    // reset الاختيار
+    selectedGift = null;
+    selectedEl = null;
+};
+
+function no(){
+document.getElementById("sound").play();
+document.getElementById("msg").innerHTML="جذاااااااااااببب !!!!";
+
+setTimeout(()=> location.reload(),2000);
+
+}
+
+
+function goQuestion2(){
+    show("question2");
+}
+
+function goAway(){
+
+    document.body.innerHTML = `
+    <div style="
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-size:35px;
+    color:#ff3d8f;
+    ">
+ توكل لعد تعبناك ويانه 😒
+    </div>
+    `;
+
+}
+
+function launchConfetti(){
+
+    const container = document.getElementById("confetti");
+
+    for(let i=0;i<100;i++){
+
+        let piece = document.createElement("div");
+
+        piece.classList.add("confetti-piece");
+
+        piece.style.left = Math.random()*100 + "vw";
+
+        piece.style.background =
+        `hsl(${Math.random()*360},100%,50%)`;
+
+        piece.style.animationDuration =
+        (Math.random()*3+2)+"s";
+
+        container.appendChild(piece);
+    }
+}
+function playButtonSound(){
+
+    let sound = document.getElementById("buttonSound");
+
+    sound.currentTime = 0;
+    sound.play();
+}
+
+function playFatimaSound(){
+
+    let sound = document.getElementById("fatimaSound");
+
+    sound.currentTime = 0;
+    sound.play();
+}
+
+</script>
+
+</body>
+</html>
